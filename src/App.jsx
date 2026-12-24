@@ -1,53 +1,144 @@
+
 import './App.css'
 
 function App() {
   return (
-    <div>
-      <nav>
-        <h2>ShopEase</h2>
-        <div>
-          <a href="/">Home</a>
-          <a href="#products">Products</a>
-          <a href="#cart">Cart</a>
-          <a href="#login">Login</a>
+    <div className="app">
+      {/* Navbar */}
+      <header className="navbar">
+        <div className="logo">
+          <div className="logo-icon">T</div>
+          <h2>Talkora</h2>
         </div>
-      </nav>
 
-      <section className="hero">
-        <h1>Welcome to ShopEase</h1>
-        <p>Discover amazing products at great prices.</p>
-        <button>Shop Now</button>
-      </section>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+        </nav>
 
-      <section id="products" className="products">
-        <h2>Featured Products</h2>
+        <a href="#welcome" className="nav-button">
+          Get Started
+        </a>
+      </header>
 
-        <div className="product-list">
-          <div className="product-card">
-            <div className="product-image">👕</div>
-            <h3>Casual T-Shirt</h3>
-            <p>₹499</p>
-            <button>Add to Cart</button>
+      {/* Home Section */}
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-content">
+            <span className="tagline-label">
+              ✦ CONNECT • COMMUNICATE • SHARE
+            </span>
+
+            <h1>
+              Where Conversations
+              <span> Come Alive.</span>
+            </h1>
+
+            <p className="hero-description">
+              A place to connect and communicate.
+              Share your thoughts, build connections,
+              and make every conversation meaningful.
+            </p>
+
+            <div className="hero-buttons" id="welcome">
+              <a href="#features" className="primary-button">
+                Get Started <span>→</span>
+              </a>
+
+              <a href="#about" className="secondary-button">
+                Learn More
+              </a>
+            </div>
+
+            <div className="hero-note">
+              <span>♥</span>
+              Every connection starts with a conversation.
+            </div>
           </div>
 
-          <div className="product-card">
-            <div className="product-image">🎒</div>
-            <h3>Travel Backpack</h3>
-            <p>₹899</p>
-            <button>Add to Cart</button>
-          </div>
+          <div className="hero-visual">
+            <div className="circle circle-one"></div>
+            <div className="circle circle-two"></div>
 
-          <div className="product-card">
-            <div className="product-image">⌚</div>
-            <h3>Smart Watch</h3>
-            <p>₹1,499</p>
-            <button>Add to Cart</button>
-          </div>
-        </div>
-      </section>
+            <div className="chat-card">
+              <div className="chat-card-header">
+                <div className="chat-avatar">T</div>
+                <div>
+                  <h3>Talkora</h3>
+                  <p>Your space to connect</p>
+                </div>
+                <span className="online-status"></span>
+              </div>
 
+              <div className="chat-content">
+                <div className="message received">
+                  Hey! Welcome to Talkora 🌸
+                </div>
+
+                <div className="message sent">
+                  A new place to connect!
+                </div>
+
+                <div className="message received">
+                  Let's make conversations meaningful.
+                </div>
+              </div>
+
+              <div className="chat-input">
+                <span>Write something...</span>
+                <div>➤</div>
+              </div>
+            </div>
+
+            <div className="floating-heart">♥</div>
+            <div className="floating-star">✦</div>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <section className="about-section" id="about">
+          <span className="section-label">ABOUT TALKORA</span>
+          <h2>More Than Just Conversations</h2>
+          <p>
+            Talkora is a simple and welcoming space designed
+            to bring people together through communication.
+            Connect with others and enjoy meaningful conversations.
+          </p>
+        </section>
+
+        {/* Features Section */}
+        <section className="features-section" id="features">
+          <span className="section-label">WHAT WE OFFER</span>
+          <h2>Connect Your Way</h2>
+
+          <div className="feature-grid">
+            <div className="feature-card">
+              <div className="feature-icon">♡</div>
+              <h3>Easy Connections</h3>
+              <p>Enjoy a simple space to connect with people.</p>
+            </div>
+
+            <div className="feature-card">
+              <div className="feature-icon">✉</div>
+              <h3>Meaningful Chats</h3>
+              <p>Make every conversation special and memorable.</p>
+            </div>
+
+            <div className="feature-card">
+              <div className="feature-icon">✦</div>
+              <h3>Simple Experience</h3>
+              <p>Enjoy a clean and friendly communication space.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
       <footer>
-        <p>© 2026 ShopEase. All rights reserved.</p>
+        <h2>Talkora</h2>
+        <p>Where Conversations Come Alive.</p>
+        <span>© 2026 Talkora. All rights reserved.</span>
       </footer>
     </div>
   )
