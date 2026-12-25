@@ -1,160 +1,311 @@
-# ChatterBox – Talkora | Chatting App Planning
+# SkillFinder – Skill Development Chatbot
 
 ## 1. Project Overview
 
-Talkora is a modern chatting application designed to help users communicate through a simple and user-friendly interface.
+SkillFinder is a React-based Skill Development Chatbot designed to help users explore different skills, identify learning interests, and receive beginner-friendly guidance.
 
-Users can view their contacts, open conversations, send and receive simulated messages, search chats, and use emojis.
+The application provides a simple chatting interface where users can ask questions about programming, technical skills, communication skills, career development, and learning roadmaps.
 
-The application will provide a clean, responsive design that works on desktop, tablet, and mobile devices.
+The chatbot uses predefined responses and keyword matching to simulate conversations.
 
 ## 2. Project Objectives
 
-- Create a modern and attractive chatting interface.
-- Display a list of contacts and recent conversations.
-- Allow users to open individual chat windows.
-- Enable users to send and view messages.
-- Provide simulated bot replies.
-- Include chat search functionality.
-- Support emoji selection.
-- Store messages using browser localStorage.
-- Create a responsive and user-friendly design.
+- Help users explore different skills.
+- Provide basic skill development guidance.
+- Suggest beginner-friendly learning roadmaps.
+- Create an interactive chatbot experience.
+- Maintain previous chat conversations.
+- Provide a simple and responsive user interface.
 
-## 3. Website Pages
+## 3. Project Pages
 
-The Talkora application will contain four main pages.
+### Page 1: Login Page
 
-### 3.1 Login Page
+Features:
+- Email input field.
+- Password input field.
+- Form validation.
+- Fixed demo login credentials.
+- Error message for incorrect credentials.
+- Navigation to Chat List after successful login.
 
-**Purpose:** Allows users to access the chatting application.
+Demo credentials:
+- Email: skillfinder@gmail.com
+- Password: 123456
 
-**UI Elements:**
-- Talkora logo and app name.
-- Email address field.
-- Password field.
-- Login button.
-- Register option.
+### Page 2: Chat List Page
 
-### 3.2 Chat List Page
+Features:
+- Display previous conversations.
+- Start a new conversation.
+- Select an existing conversation.
+- Switch between conversations.
+- Delete conversations.
+- Display an empty state when no chats exist.
+- Navigation to Profile and Settings.
 
-**Purpose:** Displays the available contacts and recent conversations.
+### Page 3: Chat Window Page
 
-**UI Elements:**
-- Contact profile pictures.
-- Contact names.
-- Last message preview.
-- Message time.
-- Search bar.
-- Unread message count.
-- New Chat option.
-
-### 3.3 Chat Window Page
-
-**Purpose:** Allows users to communicate with selected contacts.
-
-**UI Elements:**
-- Contact name and profile picture.
-- Message bubbles.
-- Message timestamps.
+Features:
+- Display user messages.
+- Display chatbot responses.
 - Message input field.
-- Send button.
-- Emoji option.
-- Simulated replies.
+- Send message button.
+- Simulated chatbot replies.
+- Typing indicator.
+- Message timestamps.
+- Previous conversation loading.
+- Fallback responses for unknown questions.
 
-### 3.4 Profile and Settings Page
+Chatbot categories:
 
-**Purpose:** Allows users to view their profile and manage application settings.
+1. Programming Skills
+2. Technical Skills
+3. Communication Skills
+4. Career Development
+5. Learning Roadmaps
 
-**UI Elements:**
-- Profile picture.
-- User name.
-- Profile information.
-- Theme settings.
-- Logout option.
+Example:
 
-## 4. Common UI Components
+User: I want to learn Python.
 
-The following components will be reused throughout the application.
+SkillFinder: Provides a beginner-friendly Python learning roadmap.
 
-- **Sidebar:** Displays contacts and navigation options.
-- **ChatHeader:** Displays the selected contact information.
-- **ChatListItem:** Displays each contact and their recent message.
-- **MessageBubble:** Displays individual messages.
-- **Input Field:** Allows users to type messages.
-- **Buttons:** Used for sending messages and other actions.
-- **Avatar:** Displays contact profile pictures.
+### Page 4: Profile and Settings Page
 
-## 5. UI Design Guidelines
+Features:
+- Display user profile.
+- Edit basic profile information.
+- Save profile changes.
+- Application settings.
+- Logout functionality.
 
-- Use a modern and minimal design.
-- Maintain consistent spacing and alignment.
-- Use clear and readable fonts.
-- Make chat messages easy to identify.
-- Keep navigation simple.
-- Use suitable icons and profile pictures.
-- Ensure a user-friendly interface.
+## 4. Technology Stack
 
-## 6. Color and Typography
+- React
+- Vite
+- JavaScript
+- CSS
+- React Router
+- React Context API
+- LocalStorage
+- Lucide React
+- shadcn/ui (as required by the assignment)
 
-- Primary Color: Purple.
-- Secondary Color: White.
-- Use a clean background.
-- Use readable fonts.
-- Maintain consistent font sizes.
-- Use suitable colors for sent and received messages.
+No backend or external AI API will be used.
 
-## 7. Responsive Design
+## 5. Design Requirements
 
-The application should work on different screen sizes.
+Theme:
+- Purple
+- White
+- Light Lavender
 
-- Desktop: Display sidebar and chat window together.
-- Tablet: Adjust the layout according to screen width.
-- Mobile: Display either the chat list or chat window clearly.
-- Prevent horizontal scrolling.
-- Ensure buttons and input fields are easy to use.
+Design style:
+- Modern and minimal interface.
+- Clean typography.
+- Rounded cards and buttons.
+- Consistent spacing.
+- Reusable UI components.
+- Responsive navigation.
 
-## 8. Navigation Flow
+The application must support:
+- Desktop
+- Laptop
+- Tablet
+- Mobile
 
-1. Login Page → Chat List Page.
-2. Chat List Page → Chat Window Page.
-3. Chat Window Page → Chat List Page.
-4. Chat List Page → Profile and Settings Page.
+## 6. Folder Structure
 
-## 9. User Experience Requirements
+src/
+│
+├── components/
+│   ├── Navbar
+│   ├── Sidebar
+│   ├── ChatCard
+│   ├── ChatMessage
+│   └── ChatInput
+│
+├── pages/
+│   ├── Login
+│   ├── ChatList
+│   ├── ChatWindow
+│   └── ProfileSettings
+│
+├── context/
+│   ├── AuthContext
+│   └── ChatContext
+│
+├── data/
+│   └── chatbotResponses
+│
+├── lib/
+│   └── storage
+│
+├── App.jsx
+├── App.css
+└── main.jsx
 
-- Navigation should be simple.
-- Users should be able to switch between conversations.
-- Messages should appear immediately after sending.
-- Empty messages should not be allowed.
-- Simulated replies should appear after a short delay.
-- Search should help users find contacts.
-- Unread messages should be clearly indicated.
-- Users should receive feedback after important actions.
+## 7. State Management
 
-## 10. Data Storage
+### React Context API
 
-- Use localStorage to store chat messages.
-- Maintain sample contact and conversation data.
-- Preserve messages when the page is refreshed.
-- Use React Context to manage chat-related data.
+AuthContext:
+- Manage login status.
+- Manage user profile.
+- Handle login and logout.
 
-## 11. Development Scope
+ChatContext:
+- Manage chat history.
+- Manage messages.
+- Manage active conversation.
+- Handle new and deleted conversations.
 
-The initial development will focus on:
+### LocalStorage
 
-1. Login Page.
-2. Chat List Page.
-3. Chat Window Page.
-4. Profile and Settings Page.
-5. Message sending functionality.
-6. Simulated bot replies.
-7. Search and emoji functionality.
-8. LocalStorage integration.
+Store:
+- Login session status.
+- User profile information.
+- Previous conversations.
+- Chat messages.
 
-## 12. Final Expected Outcome
+Do not store passwords in LocalStorage.
 
-The final outcome will be a modern, responsive chatting application named Talkora.
+Context will manage active application state, while LocalStorage will preserve required data after browser refresh.
 
-It will provide a simple interface for viewing contacts, sending messages, receiving simulated replies, and managing conversations.
+## 8. Chatbot Functionality
 
-**Tagline: Connect. Chat. Share.**
+The chatbot will use predefined responses and simple keyword/category matching.
+
+It will provide guidance related to the five predefined skill categories.
+
+A fallback response will be displayed when the chatbot cannot identify a suitable category.
+
+A simulated typing indicator may be used before displaying chatbot responses.
+
+No real AI model or backend connection is required.
+
+## 9. Navigation and Application Flow
+
+Login Page
+→ Chat List Page
+→ Chat Window Page
+→ Profile and Settings Page
+
+Users can return to the Chat List from the Chat Window.
+
+Users can switch between previous conversations.
+
+Logout will end the simulated session and return the user to the Login Page without deleting saved conversations.
+
+## 10. Responsive Design
+
+The application must work across desktop, laptop, tablet, and mobile devices.
+
+Requirements:
+- No horizontal scrolling.
+- No overlapping elements.
+- Proper mobile navigation.
+- Readable text.
+- Responsive chat layout.
+- Consistent spacing and alignment.
+
+## 11. Data Handling and Validation
+
+- Validate login inputs.
+- Display appropriate error messages.
+- Use unique IDs for conversations and messages.
+- Preserve previous conversations.
+- Restore saved data after browser refresh.
+- Handle empty chat lists.
+- Prevent empty messages from being sent.
+
+## 12. Accessibility and Usability
+
+- Use semantic HTML.
+- Provide accessible button labels.
+- Support keyboard navigation.
+- Maintain readable color contrast.
+- Display visible focus states.
+- Provide clear error messages.
+
+## 13. GitHub Requirements
+
+- Maintain the project in GitHub.
+- Push progress every week.
+- Use meaningful commit messages.
+- Maintain project documentation.
+- Update README.md with project information.
+- Keep the repository organized.
+
+## 14. Fifteen-Week Development Plan
+
+The project will follow the faculty's official 15-week React assignment guide.
+
+- Week 1: Project setup and initialization.
+- Week 2: Project planning, documentation and wireframes.
+- Week 3: Component development.
+- Week 4: Responsive design.
+- Week 5: shadcn and MCP integration as required.
+- Week 6: Follow the assigned weekly development task.
+- Week 7: Follow the assigned weekly development task.
+- Week 8: Follow the assigned weekly development task.
+- Week 9: Follow the assigned weekly development task.
+- Week 10: Follow the assigned weekly development task.
+- Week 11: Follow the assigned weekly development task.
+- Week 12: Follow the assigned weekly development task.
+- Week 13: Follow the assigned weekly development task.
+- Week 14: Testing and documentation.
+- Week 15: Final demonstration and viva.
+
+Each weekly task will be implemented according to the faculty's instructions and the SkillFinder project requirements.
+
+## 15. Testing Requirements
+
+Test the following:
+
+- Login with correct credentials.
+- Login with incorrect credentials.
+- Logout functionality.
+- Page navigation.
+- Creating new conversations.
+- Switching between conversations.
+- Sending messages.
+- Simulated chatbot responses.
+- Deleting conversations.
+- Profile editing.
+- LocalStorage persistence.
+- Browser refresh behavior.
+- Desktop and mobile responsiveness.
+
+Fix errors before final submission.
+
+## 16. Project Limitations
+
+- No backend.
+- No database.
+- No real user authentication.
+- No external AI API.
+- No real-time multi-user communication.
+- Chatbot responses are predefined and simulated.
+
+## 17. Final Expected Outcome
+
+The final SkillFinder application should provide:
+
+- Four functional pages.
+- Working frontend navigation.
+- Fixed demo login.
+- Interactive simulated chatbot.
+- Skill development guidance.
+- Conversation history.
+- Profile and settings management.
+- React Context state management.
+- LocalStorage persistence.
+- Responsive design.
+- Organized React components.
+- GitHub documentation.
+
+**Project Goal:**
+
+To develop a simple, responsive and interactive Skill Development Chatbot using React frontend technologies.
